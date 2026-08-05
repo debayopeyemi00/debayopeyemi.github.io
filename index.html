@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sigma — Tech Instructor · Course Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12141c;
+    --ink-soft:#2a2d3a;
+    --paper:#eef1f4;
+    --paper-dim:#e2e6eb;
+    --indigo:#232a55;
+    --spark:#33B7C4;
+    --violet:#7C6FD1;
+    --line: rgba(18,20,28,0.12);
+    --line-on-dark: rgba(241,239,231,0.18);
+    --radius: 3px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle, rgba(18,20,28,0.06) 1px, transparent 1.4px) 0 0/28px 28px,
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--spark); color:var(--ink);}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- HEADER / MASTHEAD ---------- */
+  .masthead{
+    background:var(--ink);
+    color:var(--paper);
+    padding:20px 0;
+    border-bottom:1px solid var(--line-on-dark);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .masthead .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px;}
+  .brand{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--spark); flex-shrink:0;}
+  .masthead nav{display:flex; gap:22px; font-family:var(--mono); font-size:12px; letter-spacing:0.04em;}
+  .masthead nav a{opacity:0.72; text-decoration:none; transition:opacity .2s;}
+  .masthead nav a:hover{opacity:1;}
+  .masthead nav a:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--spark); outline-offset:3px;
+  }
+  .masthead-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:72px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line-on-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-on-dark) 1px, transparent 1px);
+    background-size:56px 56px;
+    opacity:0.3;
+    mask-image: radial-gradient(ellipse 75% 65% at 25% 25%, black 35%, transparent 100%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%2333B7C4' stroke-width='1.4' opacity='0.5'%3E%3Cpath d='M20 20 H100 V70 H180 V20'/%3E%3Cpath d='M20 120 H60 V200 H140'/%3E%3Cpath d='M180 100 V220 H220'/%3E%3Cpath d='M120 90 V150 H220'/%3E%3C/g%3E%3Cg fill='%2333B7C4' opacity='0.75'%3E%3Ccircle cx='20' cy='20' r='3.2'/%3E%3Ccircle cx='180' cy='20' r='3.2'/%3E%3Ccircle cx='100' cy='70' r='3.2'/%3E%3Ccircle cx='20' cy='120' r='3.2'/%3E%3Ccircle cx='140' cy='200' r='3.2'/%3E%3Ccircle cx='220' cy='100' r='3.2'/%3E%3Ccircle cx='220' cy='220' r='3.2'/%3E%3Ccircle cx='120' cy='90' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:240px 240px;
+    background-position:top right;
+    opacity:0.55;
+    mask-image: linear-gradient(115deg, transparent 0%, transparent 38%, black 62%, black 100%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1fr 300px; gap:56px; align-items:center;}
+  .hero-photo{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1.08;
+    justify-self:end;
+  }
+  .hero-photo .frame{
+    position:absolute; inset:0;
+    border:1px solid var(--line-on-dark);
+    border-radius:4px;
+    overflow:hidden;
+    background:linear-gradient(155deg, #1a1e29 0%, #12141c 65%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-photo .frame img{width:100%; height:100%; object-fit:cover;}
+  .hero-photo .placeholder{
+    text-align:center;
+    color:var(--paper);
+    opacity:0.55;
+    padding:20px;
+  }
+  .hero-photo .placeholder svg{width:44px; height:44px; margin:0 auto 12px; opacity:0.8;}
+  .hero-photo .placeholder p{font-family:var(--mono); font-size:11px; letter-spacing:0.03em; line-height:1.6;}
+  .hero-photo .corner{position:absolute; width:18px; height:18px; border-color:var(--spark); z-index:2;}
+  .hero-photo .corner.tl{top:-1px; left:-1px; border-top:2px solid; border-left:2px solid;}
+  .hero-photo .corner.tr{top:-1px; right:-1px; border-top:2px solid; border-right:2px solid;}
+  .hero-photo .corner.bl{bottom:-1px; left:-1px; border-bottom:2px solid; border-left:2px solid;}
+  .hero-photo .corner.br{bottom:-1px; right:-1px; border-bottom:2px solid; border-right:2px solid;}
+  .hero-photo .tag-chip{
+    position:absolute; bottom:14px; left:14px; right:14px;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.04em;
+    color:var(--spark); background:rgba(18,20,28,0.7);
+    border:1px solid var(--line-on-dark);
+    padding:6px 10px; border-radius:20px; text-align:center;
+    backdrop-filter:blur(2px);
+  }
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr; gap:32px;}
+    .hero-photo{justify-self:center; max-width:240px;}
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--spark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"◆"; font-size:10px;}
+  h1.hero-title{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    line-height:1.03;
+    letter-spacing:-0.01em;
+    max-width:15ch;
+  }
+  h1.hero-title em{
+    font-style:normal;
+    color:var(--spark);
+  }
+  .hero-role{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--paper);
+    opacity:0.75;
+    margin-top:20px;
+    max-width:52ch;
+  }
+  .hero-blurb{
+    margin-top:26px;
+    font-size:16.5px;
+    max-width:56ch;
+    color:var(--paper);
+    opacity:0.88;
+  }
+  .hero-actions{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.03em;
+    padding:12px 20px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+    cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--spark); color:var(--ink); font-weight:600;}
+  .btn-ghost{border-color:var(--line-on-dark); color:var(--paper);}
+
+  .hero-stats{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line-on-dark);
+    padding-top:24px;
+    gap:20px;
+  }
+  .hero-stat .n{font-family:var(--display); font-size:1.7rem; font-weight:600; color:var(--spark);}
+  .hero-stat .l{font-family:var(--mono); font-size:11.5px; opacity:0.7; text-transform:uppercase; letter-spacing:0.05em; margin-top:4px;}
+
+  /* ---------- LAYOUT: INDEX + MODULES ---------- */
+  .catalog{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:48px;
+    padding:64px 0 100px;
+    align-items:start;
+  }
+  .index-rail{
+    position:sticky;
+    top:78px;
+    border-left:1px solid var(--line);
+    padding-left:20px;
+  }
+  .index-rail .rail-label{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    opacity:0.55;
+    margin-bottom:14px;
+  }
+  .index-rail ol{list-style:none;}
+  .index-rail li{margin-bottom:2px;}
+  .index-rail a{
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+    text-decoration:none;
+    padding:8px 0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    border-left:2px solid transparent;
+    padding-left:12px;
+    margin-left:-14px;
+    transition:color .15s, border-color .15s;
+  }
+  .index-rail a .idx{font-family:var(--mono); font-size:11.5px; opacity:0.6; width:20px; flex-shrink:0;}
+  .index-rail a:hover, .index-rail a.active{color:var(--ink); border-left-color:var(--spark);}
+  .index-rail a.active .idx{color:var(--spark); opacity:1;}
+
+  section.module{
+    padding-bottom:64px;
+    margin-bottom:64px;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:90px;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  section.module.in-view{opacity:1; transform:translateY(0);}
+  section.module:last-child{border-bottom:none;}
+
+  .module-head{display:flex; gap:18px; align-items:flex-start; margin-bottom:18px;}
+  .module-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--paper);
+    background:var(--indigo);
+    padding:5px 9px;
+    border-radius:var(--radius);
+    flex-shrink:0;
+    margin-top:4px;
+  }
+  h2.module-title{
+    font-family:var(--display);
+    font-size:1.9rem;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .module-desc{
+    font-size:15px;
+    color:var(--ink-soft);
+    max-width:66ch;
+    margin:10px 0 0 0;
+  }
+  .module-teach{
+    font-family:var(--mono);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--violet);
+    margin-top:10px;
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:16px;
+    margin-top:24px;
+  }
+  .card{
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:var(--ink); transform:translateY(-3px);}
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .card h3{font-family:var(--display); font-size:16.5px; font-weight:600; line-height:1.3;}
+  .status{
+    font-family:var(--mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:4px 8px;
+    border-radius:20px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .status.live{background:rgba(51,183,196,0.15); color:#1c7e89;}
+  .status.progress{background:rgba(124,111,209,0.15); color:var(--violet);}
+  .status.planned{background:rgba(18,20,28,0.08); color:var(--ink-soft);}
+
+  .card p{font-size:13.5px; color:var(--ink-soft);}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto;}
+  .tag{
+    font-family:var(--mono);
+    font-size:10.5px;
+    padding:3px 8px;
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--ink-soft);
+  }
+  .card-link{
+    font-family:var(--mono);
+    font-size:12px;
+    text-decoration:none;
+    color:var(--ink);
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .card-link .ph{opacity:0.5; font-style:normal;}
+
+  /* practice module (git) — checklist style instead of cards */
+  .checklist{margin-top:22px; display:flex; flex-direction:column; gap:10px; max-width:60ch;}
+  .check-item{
+    display:flex; gap:12px; align-items:flex-start;
+    font-size:14.5px;
+    padding:12px 14px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+  }
+  .check-item .mark{font-family:var(--mono); color:var(--violet); flex-shrink:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--paper);
+    padding:52px 0 36px;
+  }
+  footer .foot-top{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line-on-dark);
+  }
+  footer h3{font-family:var(--display); font-size:1.5rem; max-width:20ch;}
+  .foot-links{display:flex; gap:18px; font-family:var(--mono); font-size:12.5px;}
+  .foot-links a{text-decoration:none; opacity:0.8;}
+  .foot-links a:hover{opacity:1; color:var(--spark);}
+  .foot-bottom{
+    padding-top:20px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:var(--mono); font-size:11px; opacity:0.55;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px){
+    .catalog{grid-template-columns:1fr; padding-top:40px;}
+    .index-rail{
+      position:static;
+      border-left:none;
+      padding-left:0;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 4px;
+      margin-bottom:8px;
+    }
+    .index-rail ol{display:flex; flex-wrap:wrap; gap:6px;}
+    .index-rail a{
+      border-left:none;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:6px 12px;
+      margin-left:0;
+    }
+    .index-rail a.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+    .index-rail a.active .idx{color:var(--spark);}
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .masthead nav{display:none;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 20px;}
+    .hero{padding:52px 0 64px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>SIGMA · TECH INSTRUCTOR</div>
+    <nav>
+      <a href="#top">Catalog</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Course Catalog · Portfolio Index</div>
+        <h1 class="hero-title">Teaching the stack, <em>one module at a time.</em></h1>
+        <p class="hero-role">Sigma — Python / Data instructor with a working AI practice, teaching from real projects rather than slideware.</p>
+        <p class="hero-blurb">This page reads like a syllabus because that's how I build: pick a real problem, ship something working, then teach the path I took. Ten modules below — each with a live project, one in progress, or a scoped plan for what's next.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#mod-01">Browse the catalog ↓</a>
+          <a class="btn btn-ghost" href="mailto:your-email@example.com">Get in touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="n">10</div><div class="l">Modules taught</div></div>
+          <div class="hero-stat"><div class="n">02</div><div class="l">Projects live</div></div>
+          <div class="hero-stat"><div class="n">03</div><div class="l">In progress</div></div>
+          <div class="hero-stat"><div class="n">HND</div><div class="l">Computer Science</div></div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="frame">
+          <!-- Replace this placeholder with: <img src="your-photo.jpg" alt="Sigma"> -->
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            <p>YOUR PHOTO<br>swap frame img src</p>
+          </div>
+        </div>
+        <div class="tag-chip">instructor.jpg</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="catalog">
+    <aside class="index-rail">
+      <div class="rail-label">Index</div>
+      <ol id="rail-list">
+        <li><a href="#mod-01" data-idx="01"><span class="idx">01</span> AI</a></li>
+        <li><a href="#mod-02" data-idx="02"><span class="idx">02</span> Web Development</a></li>
+        <li><a href="#mod-03" data-idx="03"><span class="idx">03</span> Data Science</a></li>
+        <li><a href="#mod-04" data-idx="04"><span class="idx">04</span> Data Analytics</a></li>
+        <li><a href="#mod-05" data-idx="05"><span class="idx">05</span> Digital Marketing</a></li>
+        <li><a href="#mod-06" data-idx="06"><span class="idx">06</span> Graphic Design</a></li>
+        <li><a href="#mod-07" data-idx="07"><span class="idx">07</span> Python</a></li>
+        <li><a href="#mod-08" data-idx="08"><span class="idx">08</span> Databases</a></li>
+        <li><a href="#mod-09" data-idx="09"><span class="idx">09</span> Prompt Eng. & GenAI</a></li>
+        <li><a href="#mod-10" data-idx="10"><span class="idx">10</span> Git & GitHub</a></li>
+      </ol>
+    </aside>
+
+    <main>
+
+      <!-- MOD 01 — AI -->
+      <section class="module" id="mod-01">
+        <div class="module-head">
+          <span class="module-num">MOD·01</span>
+          <div>
+            <h2 class="module-title">Artificial Intelligence</h2>
+            <p class="module-desc">Applying AI to real decisions, not demo notebooks — starting with sport, moving into fieldwork.</p>
+            <div class="module-teach">Teaches: API integration · model-assisted reasoning · applied AI product framing</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Football Match Prediction Engine</h3><span class="status live">Live</span></div>
+            <p>Command-line tool that pulls fixture data from SofaScore and reasons over it with Google Gemini to produce a match prediction — a real end-to-end AI product, not a tutorial clone.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">SofaScore API</span><span class="tag">CLI</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> add repo link</a>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3>Field Report Summarizer</h3><span class="status planned">Planned</span></div>
+            <p>Takes raw store-visit notes from market rounds and turns them into structured competitor-policy / observation / effect / solution reports — built from an actual reporting workflow I run at work.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">Automation</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> in scoping</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 02 — Web Dev -->
+      <section class="module" id="mod-02">
+        <div class="module-head">
+          <span class="module-num">MOD·02</span>
+          <div>
+            <h2 class="module-title">Web Development</h2>
+            <p class="module-desc">Frontend and backend together — a mapped, location-aware application built from scratch.</p>
+            <div class="module-teach">Teaches: Django/DRF · REST APIs · map & routing integration · responsive layout</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Ado-Ekiti Business Directory</h3><span class="status progress">In progress</span></div>
+            <p>A directory app mapping local businesses around Ado-Ekiti, with a sliding results panel and click-to-directions routing from the visitor's live location.</p>
+            <div class="tags"><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">Leaflet</span><span class="tag">OSRM</span><span class="tag">PostgreSQL</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> add repo link</a>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3>freeCodeCamp — Responsive Web Design</h3><span class="status live">Live</span></div>
+            <p>Certified project set (landing page, portfolio, survey form, tribute page, product page) rebuilt with cleaner layout and typography for a portfolio-ready presentation.</p>
+            <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">Responsive</span><span class="tag">Certified</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> add live links</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 03 — Data Science -->
+      <section class="module" id="mod-03">
+        <div class="module-head">
+          <span class="module-num">MOD·03</span>
+          <div>
+            <h2 class="module-title">Data Science</h2>
+            <p class="module-desc">Finding patterns in a market I already know from the inside, rather than a generic public dataset.</p>
+            <div class="module-teach">Teaches: pandas · hypothesis-driven analysis · seasonal & competitor pattern detection</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Mobile Market Sell-Out Pattern Study</h3><span class="status planned">Planned</span></div>
+            <p>Analyze anonymized sell-out figures across Oyo-sub-region stores (Infinix / Xiaomi / Tecno) to surface seasonal demand shifts and where competitor activity correlates with a dip.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Matplotlib</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> in scoping</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 04 — Data Analytics -->
+      <section class="module" id="mod-04">
+        <div class="module-head">
+          <span class="module-num">MOD·04</span>
+          <div>
+            <h2 class="module-title">Data Analytics</h2>
+            <p class="module-desc">Turning routine field paperwork into a dashboard that actually gets checked weekly.</p>
+            <div class="module-teach">Teaches: dashboarding · KPI design · spreadsheet-to-BI pipelines</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Store Visitation & Expense Dashboard</h3><span class="status planned">Planned</span></div>
+            <p>Turn monthly reimbursement and market-visit reports into an interactive dashboard tracking expense-per-visit against stores covered and sales trend, by town and by month.</p>
+            <div class="tags"><span class="tag">Excel/Power BI</span><span class="tag">or Streamlit</span><span class="tag">KPI design</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> in scoping</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 05 — Digital Marketing -->
+      <section class="module" id="mod-05">
+        <div class="module-head">
+          <span class="module-num">MOD·05</span>
+          <div>
+            <h2 class="module-title">Digital Marketing</h2>
+            <p class="module-desc">A visibility plan for a real independent business, not a hypothetical brand brief.</p>
+            <div class="module-teach">Teaches: local SEO basics · content calendars · campaign case-study writing</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Local Business Visibility Case Study</h3><span class="status planned">Planned</span></div>
+            <p>Pick one business from the Ado-Ekiti directory project and build a scoped case study: Google Business Profile optimization, a 4-week content calendar, and before/after visibility metrics.</p>
+            <div class="tags"><span class="tag">Local SEO</span><span class="tag">Content Calendar</span><span class="tag">GMB</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> in scoping</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 06 — Graphic Design -->
+      <section class="module" id="mod-06">
+        <div class="module-head">
+          <span class="module-num">MOD·06</span>
+          <div>
+            <h2 class="module-title">Graphic Design</h2>
+            <p class="module-desc">Designing the same in-store materials competitors are already using — and doing it better.</p>
+            <div class="module-teach">Teaches: brand-consistent print design · retail POS materials · layout for print</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>In-Store Promo Materials Redesign</h3><span class="status planned">Planned</span></div>
+            <p>Redesign door banners, counter-glass displays, and gift-item flyers seen in the field — direct response to competitor materials already deployed in stores I cover.</p>
+            <div class="tags"><span class="tag">CorelDraw</span><span class="tag">Print Design</span><span class="tag">Brand Materials</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> in scoping</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 07 — Python -->
+      <section class="module" id="mod-07">
+        <div class="module-head">
+          <span class="module-num">MOD·07</span>
+          <div>
+            <h2 class="module-title">Python Programming</h2>
+            <p class="module-desc">The language underneath every other module — CLI tools and backend logic alike.</p>
+            <div class="module-teach">Teaches: clean scripting · API consumption · Django backend logic</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Football Match Prediction Engine</h3><span class="status live">Live</span></div>
+            <p>Same engine as Module 01 — command-line arguments for date, league and output format, structured as a proper installable script rather than a single-file hack.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">argparse</span><span class="tag">CLI</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> add repo link</a>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3>Business Directory Backend</h3><span class="status progress">In progress</span></div>
+            <p>Django + Django REST Framework backend powering Module 02's directory app, with Pillow for image handling and psycopg for PostgreSQL access.</p>
+            <div class="tags"><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">psycopg</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> add repo link</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 08 — Databases -->
+      <section class="module" id="mod-08">
+        <div class="module-head">
+          <span class="module-num">MOD·08</span>
+          <div>
+            <h2 class="module-title">Database Management</h2>
+            <p class="module-desc">MySQL and PostgreSQL, applied to schemas that mirror real inventory and location data.</p>
+            <div class="module-teach">Teaches: schema design · normalization · geo-indexed queries</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Business Directory Schema</h3><span class="status progress">In progress</span></div>
+            <p>PostgreSQL schema for the directory app — businesses, categories, geo-coordinates, and photos, queried through Django's ORM and psycopg.</p>
+            <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">psycopg</span><span class="tag">Django ORM</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> add repo link</a>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3>Mobile Retail Inventory Schema</h3><span class="status planned">Planned</span></div>
+            <p>A normalized MySQL schema for tracking store inventory and sell-out across a sales territory, with sample reporting queries (top store, slowest mover, month-on-month change).</p>
+            <div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">Schema Design</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> in scoping</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 09 — Prompt Engineering -->
+      <section class="module" id="mod-09">
+        <div class="module-head">
+          <span class="module-num">MOD·09</span>
+          <div>
+            <h2 class="module-title">Prompt Engineering & Generative AI Tools</h2>
+            <p class="module-desc">Prompts treated as a designed artifact — documented, versioned, and reused, not one-off.</p>
+            <div class="module-teach">Teaches: structured prompting · output-format control · prompt documentation</div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-top"><h3>Prediction Engine Prompt Design</h3><span class="status live">Live</span></div>
+            <p>The Gemini prompts behind Module 01's prediction engine, documented with the reasoning for each instruction and the output format they're constrained to.</p>
+            <div class="tags"><span class="tag">Gemini</span><span class="tag">Prompt Docs</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> add repo link</a>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3>Field Reporting Prompt Library</h3><span class="status planned">Planned</span></div>
+            <p>A small, versioned library of reusable prompts for turning field notes into structured reports — the prompt layer behind Module 01's Field Report Summarizer.</p>
+            <div class="tags"><span class="tag">LLM</span><span class="tag">Prompt Library</span></div>
+            <a class="card-link" href="#"><span class="ph">↗</span> in scoping</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOD 10 — Git & GitHub -->
+      <section class="module" id="mod-10">
+        <div class="module-head">
+          <span class="module-num">MOD·10</span>
+          <div>
+            <h2 class="module-title">Git & GitHub Version Control</h2>
+            <p class="module-desc">Not a project on its own — the discipline that makes every module above checkable by someone else.</p>
+            <div class="module-teach">Teaches: commit hygiene · README standards · repo presentation</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-item"><span class="mark">✓</span> Pin the 4–5 strongest repos to the GitHub profile, not every experiment.</div>
+          <div class="check-item"><span class="mark">✓</span> Every repo ships a README: what it does, stack used, how to run it, one screenshot.</div>
+          <div class="check-item"><span class="mark">✓</span> Commits describe intent ("add routing to nearest business"), not "update files".</div>
+          <div class="check-item"><span class="mark">✓</span> Feature branches + pull requests even solo, to show a real workflow to reviewers.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<section id="about" style="background:var(--paper-dim); border-top:1px solid var(--line); padding:64px 0;">
+  <div class="wrap" style="max-width:760px;">
+    <div class="eyebrow" style="color:var(--indigo);">About the instructor</div>
+    <h2 style="font-family:var(--display); font-size:2rem; margin-top:10px;">Sigma</h2>
+    <p style="margin-top:16px; color:var(--ink-soft); font-size:15.5px;">
+      Sales Representative/Supervisor at Infinix Mobility, covering the Oyo sub-region — territory oversight, team management, and field reporting by day. HND in Computer Science, Federal Polytechnic Ado-Ekiti. Building toward tech instruction with a Python/Data + AI focus, teaching from projects pulled out of real work rather than invented briefs.
+    </p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <h3>Open to instructing, freelance builds, or a conversation about either.</h3>
+      <div class="foot-links">
+        <a href="mailto:your-email@example.com">Email</a>
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Sigma · Tech Instructor — Python, Data & AI</span>
+      <span>Oyo, Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal for modules
+  const modules = document.querySelectorAll('.module');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+    });
+  }, {threshold:0.12});
+  modules.forEach(m=>io.observe(m));
+
+  // Active state in index rail
+  const railLinks = document.querySelectorAll('#rail-list a');
+  const railMap = new Map();
+  railLinks.forEach(a=>{
+    const id = a.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if(target) railMap.set(target, a);
+  });
+  const railIo = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      const link = railMap.get(entry.target);
+      if(!link) return;
+      if(entry.isIntersecting){
+        railLinks.forEach(l=>l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px', threshold:0});
+  modules.forEach(m=>railIo.observe(m));
+</script>
+
+</body>
+</html>
